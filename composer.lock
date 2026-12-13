@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a67d4556ff668ed6e7c1193eed221d0e",
+    "content-hash": "8136a1fa1b57790e3becc4891c990c03",
     "packages": [
         {
             "name": "jschaedl/iban-validation",
