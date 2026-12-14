@@ -17,8 +17,8 @@
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-simplexml": "*",
-        "moneyphp/money": "^4.6",
-        "jschaedl/iban-validation": "^2.5 || ^3.0"
+        "jschaedl/iban-validation": "^3.0",
+        "moneyphp/money": "^4.9"
     },
     "autoload": {
         "psr-4": {
