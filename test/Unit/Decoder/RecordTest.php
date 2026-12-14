@@ -9,6 +9,7 @@ use Genkgo\Camt\Decoder;
 use Genkgo\Camt\Decoder\Record;
 use Genkgo\Camt\DTO;
 use PHPUnit\Framework;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use SimpleXMLElement;
 
 class RecordTest extends Framework\TestCase
@@ -26,6 +27,7 @@ class RecordTest extends Framework\TestCase
         $this->decoder = new Record($this->mockedEntryDecoder, new Decoder\Date());
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testItDoesNotAddBalancesIfThereAreNoneInXml(): void
     {
         $record = $this->createMock(Camt053\DTO\Statement::class);
@@ -39,6 +41,7 @@ class RecordTest extends Framework\TestCase
         $this->decoder->addBalances($record, $xmlRecord);
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testItAddsBalancesIfThereArePresentInXml(): void
     {
         $record = $this->createMock(Camt053\DTO\Statement::class);

@@ -9,6 +9,7 @@ use Genkgo\Camt\Camt054\Decoder\Message;
 use Genkgo\Camt\Decoder as DecoderObject;
 use Genkgo\Camt\DTO;
 use PHPUnit\Framework;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use SimpleXMLElement;
 
 class MessageTest extends Framework\TestCase
@@ -26,6 +27,7 @@ class MessageTest extends Framework\TestCase
         $this->decoder = new Message($this->mockedRecordDecoder, new DecoderObject\Date());
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testItAddsGroupHeader(): void
     {
         $message = $this->createMock(DTO\Message::class);

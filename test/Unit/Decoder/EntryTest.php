@@ -8,6 +8,7 @@ use Genkgo\Camt\Decoder;
 use Genkgo\Camt\Decoder\Entry;
 use Genkgo\Camt\DTO;
 use PHPUnit\Framework;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use SimpleXMLElement;
 
 class EntryTest extends Framework\TestCase
@@ -25,6 +26,7 @@ class EntryTest extends Framework\TestCase
         $this->decoder = new Entry($this->mockedEntryTransactionDetailDecoder);
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testItDoesNotAddTransactionDetailsIfThereIsNoneInXml(): void
     {
         $entry = $this->createMock(DTO\Entry::class);
