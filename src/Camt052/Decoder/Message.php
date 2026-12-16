@@ -20,9 +20,11 @@ abstract class Message extends BaseMessageDecoder
 
         $xmlReports = $this->getRootElement($document)->Rpt;
         foreach ($xmlReports as $xmlReport) {
+            // Optional since version 08; the group header's creation time is mandatory
+            $createdOn = (string) $xmlReport->CreDtTm ?: (string) $this->getRootElement($document)->GrpHdr->CreDtTm;
             $report = new Camt052DTO\Report(
                 (string) $xmlReport->Id,
-                $this->dateDecoder->decode((string) $xmlReport->CreDtTm),
+                $this->dateDecoder->decode($createdOn),
                 $this->getAccount($xmlReport)
             );
 

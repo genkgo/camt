@@ -18,9 +18,11 @@ class Message extends BaseMessageDecoder
 
         $xmlStatements = $this->getRootElement($document)->Stmt;
         foreach ($xmlStatements as $xmlStatement) {
+            // Optional since version 08; the group header's creation time is mandatory
+            $createdOn = (string) $xmlStatement->CreDtTm ?: (string) $this->getRootElement($document)->GrpHdr->CreDtTm;
             $statement = new Camt053DTO\Statement(
                 (string) $xmlStatement->Id,
-                $this->dateDecoder->decode((string) $xmlStatement->CreDtTm),
+                $this->dateDecoder->decode($createdOn),
                 $this->getAccount($xmlStatement)
             );
 
