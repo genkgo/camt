@@ -10,6 +10,7 @@ use Genkgo\Camt\Decoder\Record;
 use Genkgo\Camt\DTO;
 use PHPUnit\Framework;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
 
 class RecordTest extends Framework\TestCase
@@ -94,6 +95,34 @@ class RecordTest extends Framework\TestCase
             );
 
         $this->decoder->addEntries($record, $this->getXmlRecord());
+    }
+
+    #[AllowMockObjectsWithoutExpectations]
+    #[DataProvider('providerChargesIncludedIndicator')]
+    public function testItReadsChargesIncludedIndicator(string $xmlIndicator, bool $expected): void
+    {
+        $record = $this->createMock(DTO\Record::class);
+
+        $record
+            ->expects(self::once())
+            ->method('addEntry')
+            ->with(self::callback(
+                static fn (DTO\Entry $entry): bool => $entry->getCharges()?->getRecord()?->getChargesIncludedIndicator() === $expected
+            ));
+
+        $xmlRecord = new SimpleXMLElement('<content><Ntry><Amt Ccy="CHF">10.00</Amt><Chrgs><Rcrd><Amt Ccy="CHF">1.75</Amt><CdtDbtInd>DBIT</CdtDbtInd>' . $xmlIndicator . '</Rcrd></Chrgs></Ntry></content>');
+
+        $this->decoder->addEntries($record, $xmlRecord);
+    }
+
+    public static function providerChargesIncludedIndicator(): iterable
+    {
+        yield 'true' => ['<ChrgInclInd>true</ChrgInclInd>', true];
+        yield '1' => ['<ChrgInclInd>1</ChrgInclInd>', true];
+        yield 'true with whitespace' => ['<ChrgInclInd> true </ChrgInclInd>', true];
+        yield 'false' => ['<ChrgInclInd>false</ChrgInclInd>', false];
+        yield '0' => ['<ChrgInclInd>0</ChrgInclInd>', false];
+        yield 'missing' => ['', false];
     }
 
     private function getXmlRecord(): SimpleXMLElement

@@ -9,6 +9,7 @@ use Genkgo\Camt\Decoder\Date;
 use Genkgo\Camt\DTO;
 use Money\Money;
 use PHPUnit\Framework;
+use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
 
 class EntryTransactionDetailTest extends Framework\TestCase
@@ -200,6 +201,27 @@ class EntryTransactionDetailTest extends Framework\TestCase
             ->with(self::isInstanceOf(DTO\Charges::class));
 
         (new Camt053\Decoder\EntryTransactionDetail(new Date()))->addCharges($detail, $this->getXmlDetail());
+    }
+
+    #[DataProvider('providerChargesIncludedIndicator')]
+    public function testItReadsChargesIncludedIndicator(string $xmlIndicator, bool $expected): void
+    {
+        $detail = new DTO\EntryTransactionDetail();
+        $xmlDetail = new SimpleXMLElement('<content><Chrgs><Rcrd><Amt Ccy="CHF">1.75</Amt><CdtDbtInd>DBIT</CdtDbtInd>' . $xmlIndicator . '</Rcrd></Chrgs></content>');
+
+        (new Camt053\Decoder\EntryTransactionDetail(new Date()))->addCharges($detail, $xmlDetail);
+
+        self::assertSame($expected, $detail->getCharges()?->getRecord()?->getChargesIncludedIndicator());
+    }
+
+    public static function providerChargesIncludedIndicator(): iterable
+    {
+        yield 'true' => ['<ChrgInclInd>true</ChrgInclInd>', true];
+        yield '1' => ['<ChrgInclInd>1</ChrgInclInd>', true];
+        yield 'true with whitespace' => ['<ChrgInclInd> true </ChrgInclInd>', true];
+        yield 'false' => ['<ChrgInclInd>false</ChrgInclInd>', false];
+        yield '0' => ['<ChrgInclInd>0</ChrgInclInd>', false];
+        yield 'missing' => ['', false];
     }
 
     public function testItAddsAmountDetailsIfIsPresentInXmsl(): void
